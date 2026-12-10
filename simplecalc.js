@@ -9,16 +9,21 @@ const number1=Number(num1);
 const number2=Number(num2);
 const userOption=Number(option);
    if(userOption===1){
-    console.log(number1+number2)
+    console.log(`${number1} + ${number2} = ${number1+number2}`)
    }
    else if (userOption===2){
-    console.log(number1-number2)
+    console.log(`${number1} - ${number2} = ${number1-number2}`)
    }
    else if (userOption===3){
-    console.log(number1*number2)
+    console.log(`${number1} * ${number2} = ${number1*number2}`)
    }
    else if (userOption===4){
-    console.log(number1/number2)
+    if(number2===0){
+      console.log(`Invalid Operation of ${number2}`)
+    }
+    else{
+      console.log(`${number1} / ${number2} = ${number1/number2}`)
+    }
    }
    else{
     console.log("Choose a valid Operation")
