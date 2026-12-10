@@ -1,0 +1,238 @@
+============ ATM.js ============
+
+/*9. Simple ATM / M-Pesa Simulator
+The program shows a menu in a loop: 1. Check Balance, 2. Deposit, 3. Withdraw, 4. Exit.
+ The user starts with a balance, for example KSh 1,000. 
+ Depositing adds money, withdrawing subtracts money only if there is enough balance,
+and the program keeps running until the user chooses Exit. */
+let balance=1000;
+let deposit;
+let withdraw;
+let option;
+do{
+    option=Number(prompt("Select a Transaction \n1.Check Balance \n2.Deposit \n3.Withdraw \n4.exit"))
+    if(option===1){
+        console.log(`Your Balance is: ${balance}`)
+        break
+    }
+    else if(option===2){
+        deposit=Number(prompt("Enter Amount to deposit"))
+        console.log(`Your New Balance is: ${balance+deposit}`)
+        break
+    }
+    else if(option===3){
+        withdraw=Number(prompt("Enter amount to withdraw"))
+        if(balance>=withdraw){
+            console.log("Your withdrawal was successful")
+        }
+        else{
+            console.log(`Your Account Balance is low ${balance}`)
+        } 
+        break
+    }
+    else{
+        console.log("Welcome Back")
+    }
+}
+while(option!==4)
+
+============ fizzbuzz.js ============
+/**5. FizzBuzz*
+The program prints numbers from 1 to 100. For multiples of 3 it prints `Fizz` instead, 
+for multiples of 5 it prints `Buzz`, and for multiples of both it prints `FizzBuzz`.
+Example output starts: `1, 2, Fizz, 4, Buzz, Fizz, 7, 8, Fizz, Buzz, 11, Fizz, 13, 14, FizzBuzz...`
+*/
+for(let i=1;i<=100;i++){
+        if(i%3===0 && i%5===0){
+        console.log("FizzBuzz")
+        continue
+    }
+    else if(i%3===0){
+        console.log("Fizz")
+        continue
+    }
+    else if(i%5===0){
+        console.log("Buzz")
+        continue
+    }
+    console.log(i)
+}
+
+============ grade.js ============
+/*The user enters marks out of 100. The program prints the grade: A, B, C, D, or F.
+Example: Input 85 → Output: Grade: B*/
+const marks=prompt("Enter your marks")
+const grade=Number(marks)
+if (grade>100||grade<0){
+    console.log("Invalid marks")
+}
+else{
+
+ if(grade>=85){
+    console.log(`Your marks are ${grade} \nCongrats you passed: \nGrade A`)
+}
+else if(grade>=70){
+    console.log("Grade B")
+}
+else if(grade>=60){
+    console.log("Grade C")
+}
+else if(grade>=50){
+    console.log("Grade D")
+}
+else{
+    console.log(`You failed: ${grade} \nImprove your marks \nGrade F `)
+}}
+
+
+============ guessing.js ============
+/*1. Even or Odd Checker
+The user enters a number. The program checks it and prints whether it is even or odd.
+Example: Input 7 → Output: 7 is Odd*/
+const guess=prompt("enter a number")
+if(guess%2===0){
+    console.log("the number is even")
+}
+else {
+    console.log("The number is odd")
+}
+
+
+============ index.html ============
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Document</title>
+</head>
+<body>
+    <p>Hello Kamaa</p>
+    <script src="ATM.js">
+    </script>
+</body>
+</html>
+
+============ multiplication.js ============
+/*4. Multiplication Table Generator
+The user enters a number. The program prints its multiplication table from 1 to 10, or 1 to 12.
+Example for 5:
+5 x 1 = 5
+5 x 2 = 10*/
+let i=prompt("Enter your OuterLoop Number to Execute")
+let j=prompt("Enter your InnerLoop Number to execute")
+const outerNumber=Number(i)
+const innerNumber=Number(j)
+for(i=1;i<=outerNumber;i++){
+    for(j=1;j<=innerNumber;j++){
+        console.log(`${i} * ${j} = ${i*j}`)
+    }
+}
+
+
+============ password.js ============
+/**7. Password / PIN Validator
+The user is asked to enter a PIN, for example 1234. They get a maximum of 3 attempts. 
+If correct, print Access Granted. If all 3 attempts are wrong, print Access Denied.
+ Account locked.
+*/
+let pin=1234
+let attempt=0;
+do{
+    pin=Number(prompt("Enter your Pin"))
+    attempt++
+    if(pin===1234){
+        console.log("Access Granted")
+        break
+    }
+    else{
+        console.log("Access denied, Account Blocked")
+    }
+}
+while(attempt<3)
+
+============ primenumber.js ============
+/*making a program that indetify prime and non prime numbers*/
+const userInput=prompt("Enter a number")
+const prime=Number(userInput)
+if(prime%2===0){
+    console.log(`Number:${prime} is not prime`)
+}
+else{
+    console.log(`Number:${prime} is prime`)
+}
+
+============ random.js ============
+const randomNumber=34;
+let option;
+let attempt=0;
+do{
+    option=Number(prompt("Enter a number"))
+    attempt++
+if(option===randomNumber){
+    console.log("You did it, Hurry")   
+}
+ else if(option>70){
+    console.log(`${option}: guess too high`)
+}
+else if(option>50){
+    console.log(`${option}: guess a bit lower`)
+}
+else if(option<10){
+    console.log(`${option}: guess too low`)
+} 
+else if(option<30){
+    console.log(`${option}: guess a bit high`)
+}
+else if(option>30|| option<40){
+    console.log(`${option}: You are almost there`)
+}
+else{
+    console.log("try again")
+}
+}
+while(option!==randomNumber && option<=100 && option>=0)
+    console.log(`Attempts ${attempt}`)
+
+============ Rockpaper.js ============
+/**8. Rock, Paper, Scissors
+The user chooses rock, paper, or scissors. The computer chooses one too.
+The program decides the winner of each round using the rules: 
+rock beats scissors, scissors beats paper, paper beats rock. After, say, 5 rounds, 
+it prints the final score and overall winner.
+ */
+
+============ simplecalc.js ============
+/*2. Simple Calculator
+The user enters two numbers and chooses an operation: add, subtract, multiply, or divide.
+ The program calculates and prints the result.
+Example: Input 10, 5, + → Output: 10 + 5 = 15*/
+const num1=prompt("enter num1");
+const num2=prompt("enter num2");
+const option=prompt("Choose an operation \n1.Addition \n2.Subtraction \n3.Multiplication \n4.Division")
+const number1=Number(num1);
+const number2=Number(num2);
+const userOption=Number(option);
+   if(userOption===1){
+    console.log(`${number1} + ${number2} = ${number1+number2}`)
+   }
+   else if (userOption===2){
+    console.log(`${number1} - ${number2} = ${number1-number2}`)
+   }
+   else if (userOption===3){
+    console.log(`${number1} * ${number2} = ${number1*number2}`)
+   }
+   else if (userOption===4){
+    if(number2===0){
+      console.log(`Invalid Operation of ${number2}`)
+    }
+    else{
+      console.log(`${number1} / ${number2} = ${number1/number2}`)
+    }
+   }
+   else{
+    console.log("Choose a valid Operation")
+   }
+
+
+
